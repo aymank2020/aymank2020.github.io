@@ -68,7 +68,20 @@ nav {
 .nav-actions { display: flex; gap: 8px; align-items: center; }
 .pill { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: 500 14px Inter; cursor: pointer; text-decoration: none; }
 .pill.solid { background: var(--text); color: var(--bg); border-color: var(--text); }
-@media (max-width: 920px) { .nav-links { display: none; } }
+@media (max-width: 980px) {
+  .nav-inner { flex-wrap: wrap; gap: 6px; border-radius: 22px; padding: 8px 14px 4px; }
+  .nav-links { order: 1; width: 100%; justify-content: space-evenly; gap: 8px; flex-wrap: wrap; }
+  .nav-links a { padding: 7px 0; }
+  section { scroll-margin-top: 36px; }
+}
+@media (max-width: 580px) {
+  .nav-links a[href="scientific-profile.html"], .nav-links a[href="#research"] { display: none; }
+  .nav-links { justify-content: space-between; font-size: 13px; }
+  .nav-actions .pill { padding: 8px 11px; }
+  .download-label { display: none; }
+  .brand { font-size: 12px; letter-spacing: .05em; gap: 6px; }
+}
+@media (max-height: 480px) { nav { position: static; } }
 
 /* Hero */
 .hero { padding: 90px 16px 70px; display: grid; grid-template-columns: 1.3fr .9fr; gap: 48px; align-items: center; }
@@ -94,10 +107,17 @@ h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--accent); }
   display: grid; place-items: center; font: 700 clamp(64px, 10vw, 110px) "Space Grotesk"; letter-spacing: -.04em;
 }
 .avatar-inner span { background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 36px; max-width: 560px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 36px; max-width: 560px; }
 .stat { border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: var(--surface); }
 .stat strong { display: block; font: 700 24px "Space Grotesk"; }
 .stat span { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 460px) {
+  .stats { gap: 6px; }
+  .stat { padding: 10px 6px; }
+  .stat strong { font-size: clamp(15px, 4.6vw, 21px); }
+  .stat span { display: block; font-size: 12px; line-height: 1.45; margin-top: 4px; }
+}
 
 /* Sections */
 section { padding: 90px 0; }
@@ -127,18 +147,67 @@ h2 { font-family: "Space Grotesk"; font-size: clamp(32px, 5vw, 48px); text-align
 .research-card p { color: var(--muted); margin: 0; }
 .research-note { max-width: 840px; margin: 28px auto 0; color: var(--muted); text-align: center; }
 .research-link { justify-content: center; }
-.repo { display: flex; flex-direction: column; }
-.repo h3 { margin-bottom: 8px; }
-.repo .repo-kind { color: var(--accent-2); font-size: 12px; margin-bottom: 10px; }
-.repo .tags { margin: 16px 0 18px; }
-.repo-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+/* Public projects */
+#github .section-sub { margin-bottom: 26px; }
+#github [hidden] { display: none; }
+.repo-filters { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+.repo-filters .pill { min-height: 40px; font-family: Inter, system-ui, sans-serif; }
+.repo-filters .pill:hover, #repo-more:hover { border-color: var(--accent-2); }
+.repo-filters [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.repo-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.guide, .repo { border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.guide { display: grid; grid-template-columns: 1fr 1.08fr; margin-bottom: 18px; overflow: hidden; }
+.guide img { width: 100%; height: 100%; min-height: 0; object-fit: cover; background: #142740; }
+.guide > div { padding: clamp(24px, 3vw, 36px); }
+.guide .live-label { display: flex; gap: 10px; align-items: center; font-size: 12px; color: var(--text); margin: 0; text-transform: uppercase; letter-spacing: .09em; }
+.live-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #38cb93; box-shadow: 0 0 0 4px #38cb9320; }
+.guide h3 { font: 700 32px/1.2 "Space Grotesk", system-ui; margin: 12px 0 8px; }
+.guide p, .repo p { color: var(--muted); font-size: 15px; margin: 0; }
+.guide-links { display: flex; gap: 8px 22px; flex-wrap: wrap; margin-top: 20px; align-items: center; }
+.guide-links .btn { padding: 10px 18px; color: #171204; background: #f0a93b; border-color: transparent; font-size: 14px; gap: 10px; }
+.guide-links .btn:hover { background: #ffbd56; }
+.source { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; font-size: 14px; text-decoration: none; min-height: 40px; }
+.source span { color: var(--accent-2); font-size: 17px; }
+.source:hover { text-decoration: underline; text-underline-offset: 4px; }
+.repo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.repo { display: flex; flex-direction: column; align-items: flex-start; padding: 22px 22px 12px; }
+.repo:hover, .repo:focus-within { border-color: var(--accent-2); }
+.repo-meta { display: flex; align-items: center; gap: 12px; font: 500 12px "JetBrains Mono", monospace; color: var(--muted); }
+.repo-meta svg { height: 38px; width: 38px; padding: 8px; border-radius: 11px; stroke: currentColor; fill: none; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; color: var(--accent-2); background: color-mix(in srgb, currentColor 12%, transparent); }
+.repo[data-category="finance"] svg { color: #49d7b3; }
+.repo[data-category="apps"] svg { color: #c2a1ff; }
+.repo[data-category="data"] svg { color: var(--accent); }
+:root[data-theme="light"] .repo[data-category="finance"] svg { color: #06705b; }
+:root[data-theme="light"] .repo[data-category="apps"] svg { color: #6a44aa; }
+.repo h3 { margin: 14px 0 8px; font: 700 21px/1.25 "Space Grotesk", system-ui; }
+.repo p { margin-bottom: 16px; }
+.repo .tags { margin: auto 0 8px; }
+.repo .source { width: 100%; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 8px; }
+#repo-more { font: 600 16px/1.65 Inter, system-ui; cursor: pointer; }
+@media (max-width: 780px) {
+  .guide { grid-template-columns: 1fr; }
+  .guide img { height: auto; }
+}
+@media (max-width: 540px) {
+  .repo-filters { gap: 6px; }
+  .repo-filters .pill { padding: 7px 10px; font-size: 13px; }
+  .repo, .guide > div { padding: 18px; }
+  .repo { padding-bottom: 10px; }
+  .guide-links { gap: 12px; }
+  .guide-links .btn { padding: 10px 12px; }
+}
+@media (max-width: 600px) {
+  .repo-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .repo-filters .pill { padding-inline: 2px; }
+}
+
 .proj-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
 .proj-body h3 { font: 700 20px "Space Grotesk"; margin: 0 0 6px; }
 .proj-body p { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
 .tags li { font: 500 12px "JetBrains Mono"; padding: 4px 9px; border-radius: 6px; background: var(--surface-2); color: var(--text); }
 .proj-body button { margin-top: auto; align-self: flex-start; }
-.car-ctrl { display: flex; justify-content: center; gap: 10px; }
+.car-ctrl:not([hidden]) { display: flex; justify-content: center; gap: 10px; }
 .car-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; cursor: pointer; }
 
 /* Modal */
@@ -160,7 +229,7 @@ dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
 .principle span { color: var(--muted); font-size: 14px; }
 
 /* Expertise */
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .skill { border: 1px solid var(--line); border-radius: 16px; padding: 22px; background: var(--surface); }
 .skill h3 { font: 600 18px "Space Grotesk"; margin: 0 0 14px; }
 
@@ -201,7 +270,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
     </div>
     <div class="nav-actions">
       <button class="pill" id="theme" aria-label="Toggle light and dark theme">◐</button>
-      <a class="pill solid" href="Ayman_Kamel_CV.pdf" download>⤓ Download CV</a>
+      <a class="pill solid" href="Ayman_Kamel_CV.pdf" download aria-label="Download CV">⤓ <span class="download-label">Download </span>CV</a>
     </div>
   </div>
 </nav>
@@ -246,41 +315,145 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
   <div class="wrap">
     <p class="eyebrow">Selected work</p>
     <h2>Featured Projects</h2>
-    <p class="section-sub">Scientific prototypes, a Python constraint solver, workflow software and Unreal Engine game designs. Open a card for its approach and current status.</p>
+    <p class="section-sub">Open a case study to explore the design and testing behind each project. The three Unreal Engine games are design studies.</p>
     <div class="carousel reveal">
       <div class="track" id="track"></div>
-      <noscript><p>Browse the project repositories: <a href="https://github.com/aymank2020/duatfall">DUATFALL</a>, <a href="https://github.com/aymank2020/gridline">GRIDLINE</a>, <a href="https://github.com/aymank2020/hearthwake">HEARTHWAKE</a>, <a href="https://github.com/aymank2020/ModelMesh">ModelMesh</a>, <a href="https://github.com/aymank2020/Secretariat-System-for-Railways-Egypt">Railway Secretariat</a>.</p></noscript>
-      <div class="car-ctrl"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
+      <noscript><p>Read the <a href="scientific-profile.html">scientific profile</a> or browse <a href="https://github.com/aymank2020/ModelMesh">ModelMesh</a>, <a href="https://github.com/aymank2020/Secretariat-System-for-Railways-Egypt">Railway Secretariat</a>.</p></noscript>
+      <div class="car-ctrl" hidden><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
     </div>
   </div>
 </section>
 
-<section id="github">
+<section id="github" aria-labelledby="github-title">
   <div class="wrap">
     <p class="eyebrow">Public repositories</p>
-    <h2>More on GitHub</h2>
-    <p class="section-sub">Solvers, finance libraries and small offline apps, with source and setup steps.</p>
-    <div class="research-grid reveal">
-      <article class="research-card repo"><p class="repo-kind mono">Python · Constraint solver</p><h3>ConstraintForge</h3><p>Constraint-satisfaction solver with arc consistency, conflict-driven backjumping and nogood learning.</p>
-        <ul class="tags"><li>AC-3 / AC-4</li><li>Backjumping</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/ConstraintForge" target="_blank" rel="noopener" aria-label="Repository: ConstraintForge">Repository</a></div></article>
-      <article class="research-card repo"><p class="repo-kind mono">Python · Computation engine</p><h3>DagFlow</h3><p>Incremental computation on a dependency graph. When an input changes, only the affected nodes are recomputed.</p>
-        <ul class="tags"><li>DAG</li><li>Memoization</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/DagFlow" target="_blank" rel="noopener" aria-label="Repository: DagFlow">Repository</a></div></article>
-      <article class="research-card repo"><p class="repo-kind mono">Python · Accounting library</p><h3>DinarLedger</h3><p>Subscription billing in several currencies, with IFRS 15 revenue recognition and receivables aging reports.</p>
-        <ul class="tags"><li>IFRS 15</li><li>Decimal</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/DinarLedger" target="_blank" rel="noopener" aria-label="Repository: DinarLedger">Repository</a></div></article>
-      <article class="research-card repo"><p class="repo-kind mono">Python · Finance library and CLI</p><h3>FinPy-Engine</h3><p>Present value, future value and risk statistics, with Decimal inputs for money and a six-command CLI.</p>
-        <ul class="tags"><li>CLI</li><li>Decimal</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/FinPy-Engine" target="_blank" rel="noopener" aria-label="Repository: FinPy-Engine">Repository</a></div></article>
-      <article class="research-card repo"><p class="repo-kind mono">TypeScript + Python · Local MVP</p><h3>CFA-System</h3><p>Browser workspace for running accounting and financial-analysis scripts, with a Next.js front end and a FastAPI back end.</p>
-        <ul class="tags"><li>Next.js</li><li>FastAPI</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/cfa-system" target="_blank" rel="noopener" aria-label="Repository: CFA-System">Repository</a></div></article>
-      <article class="research-card repo"><p class="repo-kind mono">JavaScript · Live web app</p><h3>Giza Guide</h3><p>Arabic and English guide to the Giza pyramids, Saqqara, Dahshur and the Grand Egyptian Museum. Works offline after the first visit.</p>
-        <ul class="tags"><li>Offline</li><li>Arabic / English</li></ul><div class="repo-links"><a class="pill solid" href="https://aymank2020.github.io/GizaTourGide2019/" target="_blank" rel="noopener" aria-label="Open the app: Giza Guide">Open the app</a><a class="pill" href="https://github.com/aymank2020/GizaTourGide2019" target="_blank" rel="noopener" aria-label="Repository: Giza Guide">Repository</a></div></article>
-      <article class="research-card repo"><p class="repo-kind mono">Flutter · Android and Windows</p><h3>Calculator Hub</h3><p>Five offline tools: percentages, exact fractions, geometry, number bases and unit conversion.</p>
-        <ul class="tags"><li>Dart</li><li>Offline</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/Calculator" target="_blank" rel="noopener" aria-label="Repository: Calculator Hub">Repository</a></div></article>
-      <article class="research-card repo"><p class="repo-kind mono">JavaScript · Arabic web app</p><h3>AqarMisr</h3><p>Personal notebook for property listings: search, filter, price per square metre and side-by-side comparison.</p>
-        <ul class="tags"><li>Arabic RTL</li><li>Local storage</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/AqarMisr" target="_blank" rel="noopener" aria-label="Repository: AqarMisr">Repository</a></div></article>
-      <article class="research-card repo"><p class="repo-kind mono">JavaScript · Learning project</p><h3>Bank</h3><p>Practice cash ledger in Egyptian pounds. Amounts are kept as whole piastres, with JSON import and export.</p>
-        <ul class="tags"><li>Arabic RTL</li><li>Local storage</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/Bank" target="_blank" rel="noopener" aria-label="Repository: Bank">Repository</a></div></article>
+    <h2 id="github-title">More on GitHub</h2>
+    <p class="section-sub">Explore my apps, data tools, algorithms and finance projects.</p>
+    <div class="repo-filters" role="group" aria-label="Filter GitHub projects" hidden>
+      <button class="pill" data-filter="featured" aria-pressed="true">Featured</button>
+      <button class="pill" data-filter="all" aria-pressed="false">All</button>
+      <button class="pill" data-filter="apps" aria-pressed="false">Apps</button>
+      <button class="pill" data-filter="data" aria-pressed="false">Data tools</button>
+      <button class="pill" data-filter="algorithms" aria-pressed="false">Algorithms</button>
+      <button class="pill" data-filter="finance" aria-pressed="false">Finance</button>
     </div>
-    <div class="cta research-link"><a class="btn" href="https://github.com/aymank2020?tab=repositories" target="_blank" rel="noopener">All public repositories →</a></div>
+    <p class="repo-status" role="status"></p>
+    <article class="guide" data-category="apps">
+      <img src="giza.svg" width="660" height="322" alt="" loading="lazy">
+      <div>
+        <p class="live-label mono">Live web app</p>
+        <h3>Giza Guide</h3>
+        <p>Explore the Giza pyramids, Saqqara, Dahshur and the Grand Egyptian Museum in Arabic or English. Save a visit list and reopen the guide offline once cached.</p>
+        <div class="guide-links">
+          <a class="btn primary" href="https://aymank2020.github.io/GizaTourGide2019/" target="_blank" rel="noopener">Open guide <span aria-hidden="true">↗</span></a>
+          <a class="source" href="https://github.com/aymank2020/GizaTourGide2019" target="_blank" rel="noopener" aria-label="View source for Giza Guide on GitHub">View source <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+    <div class="repo-grid" id="repository-list">
+      <article class="repo" data-category="data">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h6v5H3zm10 0h8v5h-8zM3 14h10v5H3zm14 0h4v5h-4zM11 2v20"/></svg>Python</div>
+        <h3>Atlas Annotation Core</h3>
+        <p>Compare two sets of video annotations, flag missing segments and timing differences, and export a review report.</p>
+        <ul class="tags"><li>JSON</li><li>Local web UI</li></ul>
+        <a class="source" href="https://github.com/aymank2020/Atlas_AI_Annoation" target="_blank" rel="noopener" aria-label="View source for Atlas Annotation Core on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="algorithms">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0M2 18a3 3 0 1 0 6 0 3 3 0 1 0-6 0m14 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 15v-4h14v4m-7-4V8"/></svg>Python</div>
+        <h3>DagFlow</h3>
+        <p>Change an input in a dependency graph and recompute only the nodes that depend on it.</p>
+        <ul class="tags"><li>DAG</li><li>Memoization</li></ul>
+        <a class="source" href="https://github.com/aymank2020/DagFlow" target="_blank" rel="noopener" aria-label="View source for DagFlow on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="data">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m4-8h10M3 12h18M7 16h7"/></svg>Python + Vue</div>
+        <h3>Railway PDF &amp; OCR</h3>
+        <p>Extract dates, subjects and senders from scanned correspondence, then search the document history.</p>
+        <ul class="tags"><li>PDF</li><li>OCR</li><li>Arabic</li></ul>
+        <a class="source" href="https://github.com/aymank2020/Automation-Secretariat-System-for-Railways" target="_blank" rel="noopener" aria-label="View source for Railway PDF &amp; OCR on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="finance">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5q0-2 2-2h14v18H6q-2 0-2-2zm0 14q0-2 2-2h14M9 7h7m-7 4h4"/></svg>Python</div>
+        <h3>DinarLedger</h3>
+        <p>Track subscriptions in multiple currencies, reconcile payments and see which invoices are overdue.</p>
+        <ul class="tags"><li>IFRS 15</li><li>Billing</li></ul>
+        <a class="source" href="https://github.com/aymank2020/DinarLedger" target="_blank" rel="noopener" aria-label="View source for DinarLedger on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="algorithms">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 3v18m6-18v6M3 15h6m4 0 2 2 3-4"/></svg>Python</div>
+        <h3>ConstraintForge</h3>
+        <p>Prune impossible choices and use past conflicts to skip dead ends in a constraint search.</p>
+        <ul class="tags"><li>AC-3 / AC-4</li><li>Backjumping</li></ul>
+        <a class="source" href="https://github.com/aymank2020/ConstraintForge" target="_blank" rel="noopener" aria-label="View source for ConstraintForge on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="apps">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8v3H8zM9 13h.1m2.9 0h.1m2.9 0h.1M9 17h.1m2.9 0h.1m2.9 0h.1"/></svg>Flutter</div>
+        <h3>Calculator Hub</h3>
+        <p>Five offline calculators for percentages, exact fractions, geometry, number bases and unit conversion.</p>
+        <ul class="tags"><li>Dart</li><li>Android</li><li>Windows</li></ul>
+        <a class="source" href="https://github.com/aymank2020/Calculator" target="_blank" rel="noopener" aria-label="View source for Calculator Hub on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="finance">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-6 3 3 6-8M17 4h4v4"/></svg>Python</div>
+        <h3>FinPy-Engine</h3>
+        <p>Calculate present value, future value and risk statistics from Python or the command line.</p>
+        <ul class="tags"><li>Decimal</li><li>CLI</li></ul>
+        <a class="source" href="https://github.com/aymank2020/FinPy-Engine" target="_blank" rel="noopener" aria-label="View source for FinPy-Engine on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="apps">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 12 3l10 8M5 10v11h14V10M9 21v-8h6v8"/></svg>JavaScript</div>
+        <h3>AqarMisr</h3>
+        <p>Save listings in the browser and compare price per square metre across three listings.</p>
+        <ul class="tags"><li>Arabic RTL</li><li>Local storage</li></ul>
+        <a class="source" href="https://github.com/aymank2020/AqarMisr" target="_blank" rel="noopener" aria-label="View source for AqarMisr on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="finance">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 8h18m-14 4 3 2-3 2m6 0h4"/></svg>TypeScript + Python</div>
+        <h3>CFA-System</h3>
+        <p>A local workspace for writing and running Python scripts to analyse ledgers and financial data.</p>
+        <ul class="tags"><li>Next.js</li><li>FastAPI</li><li>Local MVP</li></ul>
+        <a class="source" href="https://github.com/aymank2020/cfa-system" target="_blank" rel="noopener" aria-label="View source for CFA-System on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="algorithms">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6M7 10l2 2 4-5"/></svg>Python</div>
+        <h3>SolveEngine</h3>
+        <p>Model finite-domain problems and explore search strategies, graph decomposition and global constraints.</p>
+        <ul class="tags"><li>Search</li><li>Modeling</li></ul>
+        <a class="source" href="https://github.com/aymank2020/SolveEngine" target="_blank" rel="noopener" aria-label="View source for SolveEngine on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="finance">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v2m0 8v2"/></svg>JavaScript</div>
+        <h3>Bank</h3>
+        <p>Practise recording income and expenses in Egyptian pounds. Save and restore entries using JSON.</p>
+        <ul class="tags"><li>Arabic RTL</li><li>Local storage</li></ul>
+        <a class="source" href="https://github.com/aymank2020/Bank" target="_blank" rel="noopener" aria-label="View source for Bank on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="apps">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v5q0 4 4 4t4-4V3m-4 0v18m12 0V3q-5 3-5 11h5"/></svg>Android · Java</div>
+        <h3>Akalaty</h3>
+        <p>Browse food categories and open a menu item to see its photo, description and price.</p>
+        <ul class="tags"><li>Firebase</li><li>Menu prototype</li></ul>
+        <a class="source" href="https://github.com/aymank2020/AKALATY_EL_SHAHEYA" target="_blank" rel="noopener" aria-label="View source for Akalaty on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="apps">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h12v20H6zM9 6h6m-6 4h6m-6 4h4m-2 5h2"/></svg>Android · Java</div>
+        <h3>Alwah W Dusur</h3>
+        <p>An Android demo that fetches sample posts, supports pull-to-refresh and handles failed requests.</p>
+        <ul class="tags"><li>Retrofit</li><li>ViewModel</li></ul>
+        <a class="source" href="https://github.com/aymank2020/Alwah_W_Dusur" target="_blank" rel="noopener" aria-label="View source for Alwah W Dusur on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="repo" data-category="apps">
+        <div class="repo-meta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Android · Java</div>
+        <h3>RecyclerView Gallery</h3>
+        <p>Select a shape in a horizontal list or a grid and see the selection update in both views.</p>
+        <ul class="tags"><li>RecyclerView</li><li>Offline</li></ul>
+        <a class="source" href="https://github.com/aymank2020/RecycleViewTest" target="_blank" rel="noopener" aria-label="View source for RecyclerView Gallery on GitHub">View source <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <div class="cta research-link">
+      <button class="btn" id="repo-more" aria-controls="repository-list" hidden>Show more projects</button>
+      <a class="btn" href="https://github.com/aymank2020?tab=repositories" target="_blank" rel="noopener">Browse GitHub ↗</a>
+    </div>
   </div>
 </section>
 
@@ -403,7 +576,7 @@ const projects = [
     problem: ["Build a replayable combat game where every run feels different, yet every bug can be reproduced."],
     approach: ["Abilities, attributes and boons built on the Gameplay Ability System", "Enemy AI in StateTree, with ranged, elite and a 3-phase boss", "Seeded run generation owned by a GameInstance subsystem", "Versioned save data with migration tests"],
     quality: ["Automation specs for every system, run headless before each commit", "Target: 60 fps at 1080p on an RTX 4050 Laptop"],
-    links: [["Repository & design doc", "https://github.com/aymank2020/duatfall"]]
+    links: []
   },
   {
     name: "GRIDLINE", art: "art-grid", badge: "Unreal Engine 5 · In development",
@@ -413,7 +586,7 @@ const projects = [
     problem: ["Tactics games live or die on trustworthy rules. Players must be able to read every outcome before committing."],
     approach: ["A pure C++ rules module independent of Actors, rendering and UI", "Command pattern: every action validates, applies and emits events", "A* paths, Dijkstra movement ranges and supercover line of sight", "Utility AI scoring legal commands, with per-archetype weights in data"],
     quality: ["A mission is seed + command list, and a replay must reproduce the same state hash", "Property tests on thousands of random maps; target of 100+ core tests"],
-    links: [["Repository & design doc", "https://github.com/aymank2020/gridline"]]
+    links: []
   },
   {
     name: "HEARTHWAKE", art: "art-hearth", badge: "Unreal Engine 5 · In development",
@@ -423,7 +596,7 @@ const projects = [
     problem: ["Keep a shared world consistent for four players, with no item duplication or loss, over real network conditions."],
     approach: ["Server-authoritative design: clients send intent, the server validates", "FastArray inventory with idempotent, request-ID operations", "Structural building with stability computed from ground connections", "Seeded PCG resource scattering across three biomes"],
     quality: ["Tests under 150 ms lag and 2% packet loss", "Network profiling documented per milestone"],
-    links: [["Repository & design doc", "https://github.com/aymank2020/hearthwake"]]
+    links: []
   },
   {
     name: "ModelMesh", art: "art-mesh", badge: "Python · Constraint solver",
@@ -437,15 +610,51 @@ const projects = [
   },
   {
     name: "Railway Secretariat", art: "art-rail", badge: "TypeScript · Workflow system",
-    blurb: "Public TypeScript correspondence workflow project for Egyptian National Railways.",
-    tags: ["TypeScript", "Workflow", "Correspondence"],
+    blurb: "Arabic correspondence management with a Next.js interface and a FastAPI backend.",
+    tags: ["Next.js", "FastAPI", "SQLAlchemy"],
     status: "Public source repository · 2026",
     problem: ["Replace paper-heavy correspondence tracking with a reliable desktop and server workflow."],
     approach: ["Typed correspondence workflow", "Review the public source and setup instructions for its current capabilities"],
-    quality: ["The linked public repository is a TypeScript project; production deployment is not established by this portfolio"],
+    quality: ["The public project includes local setup instructions for both the API and the web interface."],
     links: [["Repository", "https://github.com/aymank2020/Secretariat-System-for-Railways-Egypt"]]
   }
 ];
+
+const filters = document.querySelector(".repo-filters");
+const moreProjects = document.getElementById("repo-more");
+const repositories = [...document.querySelectorAll("#github [data-category]")];
+const previewSize = 7; // The live guide and two desktop rows.
+
+filters.querySelector('[data-filter="all"]').textContent = `All (${repositories.length})`;
+
+function showRepositories(category) {
+  const featured = category === "featured";
+  for (const button of filters.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+  }
+  let displayed = 0;
+  for (const [index, repo] of repositories.entries()) {
+    repo.hidden = featured ? index >= previewSize : category !== "all" && repo.dataset.category !== category;
+    if (!repo.hidden) displayed++;
+  }
+  moreProjects.hidden = !featured || displayed === repositories.length;
+  moreProjects.textContent = `Show all ${repositories.length} projects`;
+  document.querySelector(".repo-status").textContent = `Showing ${displayed} of ${repositories.length} projects`;
+}
+
+filters.addEventListener("click", event => {
+  const selected = event.target.closest("button[data-filter]");
+  if (selected) showRepositories(selected.dataset.filter);
+});
+
+moreProjects.addEventListener("click", () => {
+  showRepositories("all");
+  const firstNew = repositories[previewSize];
+  firstNew.querySelector("a").focus({ preventScroll: true });
+  firstNew.scrollIntoView({ block: "center" });
+});
+showRepositories("featured");
+filters.hidden = false;
 
 const track = document.getElementById("track");
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -485,6 +694,7 @@ modal.addEventListener("click", e => {
   if (e.target === modal && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) modal.close();
 });
 
+document.querySelector(".car-ctrl").hidden = false;
 const step = () => track.querySelector(".proj").offsetWidth + 20;
 const motion = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 document.getElementById("prev").onclick = () => track.scrollBy({ left: -step(), behavior: motion() });

@@ -13,8 +13,11 @@ Homepage downloads retain their existing URL; the scientific profile also offers
 a direct CV download.
 
 The "More on GitHub" section in `index.html` is a hand-picked list of public
-repositories. Edit its cards by hand when a repository is added, renamed or made
-private.
+repositories. The featured view shows Giza Guide (illustration in `giza.svg`)
+and the first six cards. Set each card's `data-category` to `algorithms`,
+`finance`, `data` or `apps`. The All filter counts the projects from the HTML.
+All cards remain visible without JavaScript. Check links in a signed-out browser
+after adding, renaming or changing the visibility of a repository.
 
 Serve it locally with:
 
@@ -25,4 +28,4 @@ python -m http.server 8765 --bind 127.0.0.1
 Open `http://127.0.0.1:8765`. Verify project cards, dialog open/close and Escape,
 theme persistence, keyboard navigation, reduced motion, and the CV download.
 Project status labels describe repository evidence, not deployment certification.
-The game repositories are in pre-production and have no playable Unreal build yet.
+The Unreal case studies describe designs. They have no public build or repository link.

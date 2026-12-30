@@ -12,6 +12,10 @@ ORCID identifier verified in the account UI: `0009-0005-0592-408X`.
 Homepage downloads retain their existing URL; the scientific profile also offers
 a direct CV download.
 
+The "More on GitHub" section in `index.html` is a hand-picked list of public
+repositories. Edit its cards by hand when a repository is added, renamed or made
+private.
+
 Serve it locally with:
 
 ```sh

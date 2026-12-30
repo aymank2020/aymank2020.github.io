@@ -68,7 +68,7 @@ nav {
 .nav-actions { display: flex; gap: 8px; align-items: center; }
 .pill { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 8px 14px; font: 500 14px Inter; cursor: pointer; text-decoration: none; }
 .pill.solid { background: var(--text); color: var(--bg); border-color: var(--text); }
-@media (max-width: 760px) { .nav-links { display: none; } }
+@media (max-width: 920px) { .nav-links { display: none; } }
 
 /* Hero */
 .hero { padding: 90px 16px 70px; display: grid; grid-template-columns: 1.3fr .9fr; gap: 48px; align-items: center; }
@@ -127,6 +127,11 @@ h2 { font-family: "Space Grotesk"; font-size: clamp(32px, 5vw, 48px); text-align
 .research-card p { color: var(--muted); margin: 0; }
 .research-note { max-width: 840px; margin: 28px auto 0; color: var(--muted); text-align: center; }
 .research-link { justify-content: center; }
+.repo { display: flex; flex-direction: column; }
+.repo h3 { margin-bottom: 8px; }
+.repo .repo-kind { color: var(--accent-2); font-size: 12px; margin-bottom: 10px; }
+.repo .tags { margin: 16px 0 18px; }
+.repo-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .proj-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
 .proj-body h3 { font: 700 20px "Space Grotesk"; margin: 0 0 6px; }
 .proj-body p { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
@@ -192,7 +197,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
   <div class="nav-inner">
     <a class="brand" href="#top"><span class="dot"></span>AYMAN KAMEL</a>
     <div class="nav-links">
-      <a href="scientific-profile.html">Scientific profile</a><a href="#research">Kepler</a><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
+      <a href="scientific-profile.html">Scientific profile</a><a href="#research">Kepler</a><a href="#work">Work</a><a href="#github">GitHub</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
       <button class="pill" id="theme" aria-label="Toggle light and dark theme">◐</button>
@@ -247,6 +252,35 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
       <noscript><p>Browse the project repositories: <a href="https://github.com/aymank2020/duatfall">DUATFALL</a>, <a href="https://github.com/aymank2020/gridline">GRIDLINE</a>, <a href="https://github.com/aymank2020/hearthwake">HEARTHWAKE</a>, <a href="https://github.com/aymank2020/ModelMesh">ModelMesh</a>, <a href="https://github.com/aymank2020/Secretariat-System-for-Railways-Egypt">Railway Secretariat</a>.</p></noscript>
       <div class="car-ctrl"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
     </div>
+  </div>
+</section>
+
+<section id="github">
+  <div class="wrap">
+    <p class="eyebrow">Public repositories</p>
+    <h2>More on GitHub</h2>
+    <p class="section-sub">Solvers, finance libraries and small offline apps, with source and setup steps.</p>
+    <div class="research-grid reveal">
+      <article class="research-card repo"><p class="repo-kind mono">Python · Constraint solver</p><h3>ConstraintForge</h3><p>Constraint-satisfaction solver with arc consistency, conflict-driven backjumping and nogood learning.</p>
+        <ul class="tags"><li>AC-3 / AC-4</li><li>Backjumping</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/ConstraintForge" target="_blank" rel="noopener" aria-label="Repository: ConstraintForge">Repository</a></div></article>
+      <article class="research-card repo"><p class="repo-kind mono">Python · Computation engine</p><h3>DagFlow</h3><p>Incremental computation on a dependency graph. When an input changes, only the affected nodes are recomputed.</p>
+        <ul class="tags"><li>DAG</li><li>Memoization</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/DagFlow" target="_blank" rel="noopener" aria-label="Repository: DagFlow">Repository</a></div></article>
+      <article class="research-card repo"><p class="repo-kind mono">Python · Accounting library</p><h3>DinarLedger</h3><p>Subscription billing in several currencies, with IFRS 15 revenue recognition and receivables aging reports.</p>
+        <ul class="tags"><li>IFRS 15</li><li>Decimal</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/DinarLedger" target="_blank" rel="noopener" aria-label="Repository: DinarLedger">Repository</a></div></article>
+      <article class="research-card repo"><p class="repo-kind mono">Python · Finance library and CLI</p><h3>FinPy-Engine</h3><p>Present value, future value and risk statistics, with Decimal inputs for money and a six-command CLI.</p>
+        <ul class="tags"><li>CLI</li><li>Decimal</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/FinPy-Engine" target="_blank" rel="noopener" aria-label="Repository: FinPy-Engine">Repository</a></div></article>
+      <article class="research-card repo"><p class="repo-kind mono">TypeScript + Python · Local MVP</p><h3>CFA-System</h3><p>Browser workspace for running accounting and financial-analysis scripts, with a Next.js front end and a FastAPI back end.</p>
+        <ul class="tags"><li>Next.js</li><li>FastAPI</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/cfa-system" target="_blank" rel="noopener" aria-label="Repository: CFA-System">Repository</a></div></article>
+      <article class="research-card repo"><p class="repo-kind mono">JavaScript · Live web app</p><h3>Giza Guide</h3><p>Arabic and English guide to the Giza pyramids, Saqqara, Dahshur and the Grand Egyptian Museum. Works offline after the first visit.</p>
+        <ul class="tags"><li>Offline</li><li>Arabic / English</li></ul><div class="repo-links"><a class="pill solid" href="https://aymank2020.github.io/GizaTourGide2019/" target="_blank" rel="noopener" aria-label="Open the app: Giza Guide">Open the app</a><a class="pill" href="https://github.com/aymank2020/GizaTourGide2019" target="_blank" rel="noopener" aria-label="Repository: Giza Guide">Repository</a></div></article>
+      <article class="research-card repo"><p class="repo-kind mono">Flutter · Android and Windows</p><h3>Calculator Hub</h3><p>Five offline tools: percentages, exact fractions, geometry, number bases and unit conversion.</p>
+        <ul class="tags"><li>Dart</li><li>Offline</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/Calculator" target="_blank" rel="noopener" aria-label="Repository: Calculator Hub">Repository</a></div></article>
+      <article class="research-card repo"><p class="repo-kind mono">JavaScript · Arabic web app</p><h3>AqarMisr</h3><p>Personal notebook for property listings: search, filter, price per square metre and side-by-side comparison.</p>
+        <ul class="tags"><li>Arabic RTL</li><li>Local storage</li><li>CI tests</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/AqarMisr" target="_blank" rel="noopener" aria-label="Repository: AqarMisr">Repository</a></div></article>
+      <article class="research-card repo"><p class="repo-kind mono">JavaScript · Learning project</p><h3>Bank</h3><p>Practice cash ledger in Egyptian pounds. Amounts are kept as whole piastres, with JSON import and export.</p>
+        <ul class="tags"><li>Arabic RTL</li><li>Local storage</li></ul><div class="repo-links"><a class="pill" href="https://github.com/aymank2020/Bank" target="_blank" rel="noopener" aria-label="Repository: Bank">Repository</a></div></article>
+    </div>
+    <div class="cta research-link"><a class="btn" href="https://github.com/aymank2020?tab=repositories" target="_blank" rel="noopener">All public repositories →</a></div>
   </div>
 </section>
 

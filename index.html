@@ -210,6 +210,27 @@ h2 { font-family: "Space Grotesk"; font-size: clamp(32px, 5vw, 48px); text-align
 .car-ctrl:not([hidden]) { display: flex; justify-content: center; gap: 10px; }
 .car-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; cursor: pointer; }
 
+/* Browser games: one card fills the row, two or more share it */
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.game { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+.game-shot { display: block; position: relative; aspect-ratio: 16 / 9; background: #0a1119; }
+.game-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.game-shot small { position: absolute; right: 12px; bottom: 12px; font: 600 11px Inter; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: rgba(0,0,0,.6); padding: 4px 10px; border-radius: 999px; }
+.game-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.game-body h3 { font: 700 26px "Space Grotesk"; margin: 0 0 8px; }
+.game-ar { font: 700 20px/1.4 Inter, system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
+.game-body p { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+.controls { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 16px; font-size: 14px; }
+.controls dt { font-weight: 600; }
+.controls dd { margin: 0; color: var(--muted); }
+.game-body .btn { align-self: flex-start; margin: 4px 0 18px; }
+.game-body .credit { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+@media (min-width: 900px) {
+  .game:only-child { display: grid; grid-template-columns: 1.25fr 1fr; }
+  .game:only-child .game-shot { aspect-ratio: auto; }
+  .game:only-child .game-shot img { position: absolute; inset: 0; }
+}
+
 /* Modal */
 dialog { max-width: 720px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); color: var(--text); padding: 0; }
 dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
@@ -267,7 +288,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
   <div class="nav-inner">
     <a class="brand" href="#top"><span class="dot"></span>AYMAN KAMEL</a>
     <div class="nav-links">
-      <a href="scientific-profile.html">Scientific profile</a><a href="#research">Kepler</a><a href="#work">Work</a><a href="#github">GitHub</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
+      <a href="scientific-profile.html">Scientific profile</a><a href="#research">Kepler</a><a href="#work">Work</a><a href="#github">GitHub</a><a href="#games">Games</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
       <button class="pill" id="theme" aria-label="Toggle light and dark theme">◐</button>
@@ -447,6 +468,47 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
     <div class="cta research-link">
       <button class="btn" id="repo-more" aria-controls="repository-list" hidden>Show more projects</button>
       <a class="btn" href="https://github.com/aymank2020?tab=repositories" target="_blank" rel="noopener">Browse GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="wrap">
+    <p class="eyebrow">Playable now</p>
+    <h2>Browser Games</h2>
+    <p class="section-sub">3D games you can play right here, with nothing to install.</p>
+    <!-- One <article class="game"> per game. Files live in games/<name>/, with the picture in cover.jpg. -->
+    <div class="games reveal">
+      <article class="game">
+        <a class="game-shot" href="games/night-ride/" tabindex="-1" aria-hidden="true"><img src="games/night-ride/cover.jpg" width="1280" height="720" loading="lazy" alt=""><small>Three.js · Early build</small></a>
+        <div class="game-body">
+          <h3>Night Ride</h3>
+          <p>Ride a motorcycle down an endless neon street in the rain and weave between the other bikes. Your speed keeps building, and hitting a bike slows you right down.</p>
+          <ul class="tags"><li>Three.js</li><li>Procedural street</li><li>Wet-road reflections</li><li>GPU rain</li><li>Bloom</li><li>Depth of field</li><li>Adaptive quality</li></ul>
+          <dl class="controls">
+            <dt>Touch</dt><dd>Drag left or right to steer</dd>
+            <dt>Keyboard</dt><dd>← → to steer, G for color grading, P for performance stats</dd>
+          </dl>
+          <p>So far it has run on one laptop with integrated graphics, at its lowest quality setting, and has not been tested on a phone. It needs WebGL 2 and downloads about 10 MB.</p>
+          <a class="btn primary" href="games/night-ride/">Play Night Ride</a>
+          <p class="credit">Built with AI assistance from a <a href="https://github.com/stevenayman70/realistic-game-prompts">starter game and prompts</a> by Steven Ayman. 3D models (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modified): “<a href="https://sketchfab.com/3d-models/47f87e3d70f644289e34cbff91255d0c">Ducati Panigale V4</a>” by roy.gearloft.in and “<a href="https://sketchfab.com/3d-models/205715dc54cb424cbaaeb3e356a5c1fa">ZuroBike Pilot</a>” by pixol3d, via Sketchfab.</p>
+        </div>
+      </article>
+      <article class="game">
+        <a class="game-shot" href="games/microbus/" tabindex="-1" aria-hidden="true"><img src="games/microbus/cover.jpg" width="1280" height="720" loading="lazy" alt=""><small>Three.js · Early build</small></a>
+        <div class="game-body">
+          <h3>Ala Ganb Ya Osta <span class="game-ar" lang="ar" dir="rtl">على جنب يا أسطى</span></h3>
+          <p>A comic Cairo microbus game in Egyptian Arabic. Pick up passengers, give the right change and drop them off before your turn runs out. There are five routes, a workshop for upgrades and a rival driver, Hamada, to beat on the last route.</p>
+          <ul class="tags"><li>Three.js</li><li>Procedural Cairo</li><li>Traffic</li><li>Arabic interface</li><li>Sound made in code</li><li>Adaptive quality</li></ul>
+          <dl class="controls">
+            <dt>Touch</dt><dd>On-screen steering wheel, pedals and horn</dd>
+            <dt>Keyboard</dt><dd>Arrows or WASD to drive, Space for the horn, 1, 2 or 3 to give change, P to pause</dd>
+          </dl>
+          <p>So far it has been tested only with a software renderer, not on a phone or a graphics card. It needs WebGL 2 and downloads about 2.5 MB.</p>
+          <a class="btn primary" href="games/microbus/">Play Ala Ganb Ya Osta</a>
+          <p class="credit">Built with AI assistance. Uses three.js (MIT) and the fonts Lalezar, Aref Ruqaa, Rakkas and Baloo Bhaijaan 2 (SIL Open Font License).</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>

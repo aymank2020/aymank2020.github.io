@@ -29,3 +29,21 @@ Open `http://127.0.0.1:8765`. Verify project cards, dialog open/close and Escape
 theme persistence, keyboard navigation, reduced motion, and the CV download.
 Project status labels describe repository evidence, not deployment certification.
 The Unreal case studies describe designs. They have no public build or repository link.
+
+## Browser games
+
+The Browser Games section links to static games served from `games/<name>/`.
+`games/night-ride/` is a Three.js motorcycle game with its own copy of three.js
+(MIT, `lib/LICENSE-three.txt`). It was built with AI assistance from the starter
+game in https://github.com/stevenayman70/realistic-game-prompts. Keep the CC BY 4.0
+model credit visible both in the game and on its card. It has run on
+one laptop (Intel Iris Xe), where it settled at the lowest quality level, and has
+not been tested on a phone.
+
+`games/microbus/` is "Ala Ganb Ya Osta", a microbus game in Egyptian Arabic, also
+built with AI assistance and tested only with a software renderer. It carries its
+own three.js (MIT) and four fonts under the SIL Open Font License, with their texts
+in `fonts/`.
+
+To add a game, put it in its own folder with a `cover.jpg` and add another
+`<article class="game">` to the section.

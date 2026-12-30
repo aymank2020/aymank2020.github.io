@@ -36,8 +36,9 @@ The Browser Games section links to static games served from `games/<name>/`.
 `games/night-ride/` is a Three.js motorcycle game with its own copy of three.js
 (MIT, `lib/LICENSE-three.txt`). It was built with AI assistance from the starter
 game in https://github.com/stevenayman70/realistic-game-prompts. Keep the CC BY 4.0
-model credit visible both in the game and on its card. It has been tested with a
-software renderer only, not yet on a phone or a hardware GPU.
+model credit visible both in the game and on its card. It has run on
+one laptop (Intel Iris Xe), where it settled at the lowest quality level, and has
+not been tested on a phone.
 
 `games/microbus/` is "Ala Ganb Ya Osta", a microbus game in Egyptian Arabic, also
 built with AI assistance and tested only with a software renderer. It carries its

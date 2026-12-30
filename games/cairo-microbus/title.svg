@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -32 648 412" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<linearGradient id="snow" x2="0" y2="1"><stop offset=".45" stop-color="#fffef0"/><stop offset="1" stop-color="#ffe6ad"/></linearGradient>
+<linearGradient id="orange" x2=".05" y2="1"><stop offset=".35" stop-color="#ffdd38"/><stop offset="1" stop-color="#ff9510"/></linearGradient>
+<g id="first">
+<path d="M541 48Q508 27 478 49Q452 68 469 92L448 92 441 15 405 21 415 91Q401 96 375 90L367 118 390 128Q315 142 337 72L303 77Q275 178 373 162Q424 155 426 128L449 122Q468 124 555 101L548 72 506 83Q487 75 502 68Q513 64 530 74Z"/>
+<path d="M262 79L271 111Q252 106 239 111Q206 135 168 125Q150 136 104 135Q33 135 57 65L92 61Q76 112 136 100L133 72 164 69 170 96Q188 97 201 89L179 85 181 57Q204 50 221 60Z"/>
+<path d="M123 38L146 26 161 47 137 59ZM208 145L231 132 244 152 222 167ZM83 156L107 143 120 164 96 177Z"/>
+</g>
+<g id="second" fill-rule="evenodd">
+<path d="M576 231L584 278Q583 297 533 295L476 294Q448 295 447 274L435 181 471 178 480 260 543 261 540 235Z"/>
+<path d="M528 310L548 299 561 315 580 303 596 323 574 338 561 322 541 335Z"/>
+<path d="M394 198L428 193 438 292 403 296ZM410 164Q382 160 382 183L376 187 380 199 422 188 418 176 401 181Q392 174 409 174Z"/>
+<path d="M382 224Q401 302 345 296Q326 295 320 286Q300 305 271 294L161 295Q155 326 101 329Q27 335 45 251L78 248Q59 317 135 288L107 278Q108 258 127 258L166 258 159 187 192 185 197 236Q225 196 253 215Q271 226 267 258L281 258 278 233 305 231 309 258Q324 264 319 230L346 227 350 259Q364 265 353 227ZM201 259L236 259Q238 224 201 259Z" transform="translate(29) scale(.92 1)"/>
+<path d="M11 209L54 198 47 274 22 280ZM23 297L51 291 56 319 27 326Z"/>
+</g>
+<g id="both"><use href="#first"/><use href="#second"/></g>
+</defs>
+<g transform="rotate(-6 300 180) translate(3 0)">
+<g stroke="#10223b" fill="#10223b" stroke-width="24">
+<use href="#both" y="13" x="-4"/><use href="#both" y="6"/><use href="#both"/>
+</g>
+<use href="#both" y="5" fill="#b24a21" stroke="#10223b" stroke-width="4"/>
+<use href="#first" fill="url(#snow)"/><use href="#second" fill="url(#orange)"/>
+<path d="M458 187L464 234M25 216L42 211M287 272L299 271M174 195L184 194" stroke="#fff494" stroke-width="5"/>
+<g fill="#ff6634" stroke="#10223b" stroke-width="6"><path d="M27 55L1 24 16 16 41 42ZM54 30L51 5 69 7 67 31ZM562 29L577 4 593 16 572 38ZM577 56L609 44 610 63 581 68Z"/></g>
+</g></svg>
+

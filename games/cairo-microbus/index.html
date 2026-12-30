@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11243c">
+<title>على جنب يا أسطى! | ميكروباص القاهرة</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z" fill="currentColor"/><path d="m17 9 5 6m0-6-5 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3Zm6-3v15m8-12v15"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 9a4 4 0 1 1 6 3l-2 1v1m0 3v.1"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M12 3l9 9-9 9" stroke-width="4"/></symbol>
+<symbol id="horn" viewBox="0 0 24 24"><path d="M5 11v5q8-1 11 4V5Q13 10 5 11ZM2 11v5m17-5 3-1m-3-3 2-3m-2 11 3 2"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 4H2q0 8 6 8M18 4h4q0 8-6 8M12 16v5m-5 0h10M6 3h12q0 13-6 13T6 3" fill="#ffbe22"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" stroke-width="3"/></symbol>
+</svg>
+<main>
+<canvas id="world" aria-label="طريق الميكروباص"></canvas>
+<section id="home">
+  <div class="van"><div class="dust"></div><img src="bus.svg" draggable="false" alt="ميكروباص رمسيس"><button aria-label="نداء السواق" id="driver"></button><span id="call" hidden></span></div>
+  <div class="menu">
+    <h1><img src="title.svg" draggable="false" alt="على جنب يا أسطى!"></h1>
+    <button class="primary" id="start">دوّر واطلع <svg><use href="#play"/></svg></button>
+    <div class="pair">
+      <button id="lines"><svg><use href="#map"/></svg>الخطوط</button>
+      <button id="how"><svg><use href="#help"/></svg>طريقة اللعب</button>
+    </div>
+    <div class="pair fusion-menu"><button id="garage">🔧 الجراج</button><button id="settings">🎨 تعديل العربية</button></div>
+  </div>
+  <div id="record"><svg><use href="#cup"/></svg>أحسن حصيلة <b id="best">٠ ج</b></div>
+</section>
+<nav>
+  <button id="pauseBtn" aria-label="وقفة" hidden><svg><use href="#pause"/></svg></button>
+  <button id="sound" aria-label="الصوت"><svg><use href="#audio"/></svg></button>
+  <button id="screen" aria-label="ملء الشاشة"><svg><use href="#full"/></svg></button>
+</nav>
+<section id="drive" hidden>
+  <div id="stats"><span id="people"></span><span id="cash"></span><span id="life"></span></div>
+  <div id="progress"><div></div></div>
+  <div id="lineName"></div><div id="warning" hidden></div><div id="guide"></div><div id="routeExtra" aria-label="الركاب والمزاج"></div><div id="bubble"></div>
+  <div id="speed"></div>
+  <div id="controls">
+    <button data-key="ArrowLeft" aria-label="شمال"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+    <button data-key="ArrowRight" aria-label="يمين"><svg><use href="#arrow"/></svg></button>
+    <button data-key="Space" id="hornBtn" aria-label="كلاكس"><svg><use href="#horn"/></svg></button>
+    <button data-key="ArrowDown">فرامل</button><button data-key="ArrowUp">بنزين</button>
+  </div>
+</section>
+<dialog id="panel" aria-labelledby="heading">
+<button id="closeBtn" aria-label="اقفل"><svg><use href="#close"/></svg></button>
+<h2 id="heading"></h2><div id="content"></div><div id="actions"></div>
+</dialog>
+</main>
+<script src="fusion.js"></script><script src="city.js"></script><script src="road.js"></script><script src="game.js"></script>
+</body></html>
+
+

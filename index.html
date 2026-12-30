@@ -210,6 +210,25 @@ h2 { font-family: "Space Grotesk"; font-size: clamp(32px, 5vw, 48px); text-align
 .car-ctrl:not([hidden]) { display: flex; justify-content: center; gap: 10px; }
 .car-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 18px; cursor: pointer; }
 
+/* Browser games: one card fills the row, two or more share it */
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.game { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+.game-shot { display: block; position: relative; aspect-ratio: 16 / 9; background: #0a1119; }
+.game-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.game-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+.game-body h3 { font: 700 26px "Space Grotesk"; margin: 0 0 8px; }
+.game-body p { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+.controls { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 16px; font-size: 14px; }
+.controls dt { font-weight: 600; }
+.controls dd { margin: 0; color: var(--muted); }
+.game-body .btn { align-self: flex-start; margin: 4px 0 18px; }
+.game-body .credit { margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+@media (min-width: 900px) {
+  .game:only-child { display: grid; grid-template-columns: 1.25fr 1fr; }
+  .game:only-child .game-shot { aspect-ratio: auto; }
+  .game:only-child .game-shot img { position: absolute; inset: 0; object-position: right; }
+}
+
 /* Modal */
 dialog { max-width: 720px; width: calc(100% - 32px); border: 1px solid var(--line); border-radius: 20px; background: var(--bg-2); color: var(--text); padding: 0; }
 dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4px); }
@@ -267,7 +286,7 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
   <div class="nav-inner">
     <a class="brand" href="#top"><span class="dot"></span>AYMAN KAMEL</a>
     <div class="nav-links">
-      <a href="scientific-profile.html">Scientific profile</a><a href="#research">Kepler</a><a href="#work">Work</a><a href="#github">GitHub</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
+      <a href="scientific-profile.html">Scientific profile</a><a href="#research">Kepler</a><a href="#work">Work</a><a href="#games">Games</a><a href="#github">GitHub</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
       <button class="pill" id="theme" aria-label="Toggle light and dark theme">◐</button>
@@ -321,6 +340,31 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 40px
       <div class="track" id="track"></div>
       <noscript><p>Read the <a href="scientific-profile.html">scientific profile</a> or browse <a href="https://github.com/aymank2020/ModelMesh">ModelMesh</a>, <a href="https://github.com/aymank2020/Secretariat-System-for-Railways-Egypt">Railway Secretariat</a>. The source code of DUATFALL, GRIDLINE and HEARTHWAKE is available on request: <a href="#contact">contact me</a>.</p></noscript>
       <div class="car-ctrl" hidden><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="games" aria-labelledby="games-title">
+  <div class="wrap">
+    <p class="eyebrow">Playable now</p>
+    <h2 id="games-title">Browser Games</h2>
+    <p class="section-sub">Play right here, with nothing to install.</p>
+    <!-- One <article class="game"> per game. Files live in games/<name>/, with the picture in cover.jpg. -->
+    <div class="games reveal">
+      <article class="game">
+        <a class="game-shot" href="games/cairo-microbus/" tabindex="-1" aria-hidden="true"><img src="games/cairo-microbus/cover.jpg" width="1280" height="720" loading="lazy" alt=""></a>
+        <div class="game-body">
+          <h3>Cairo Microbus <span lang="ar" dir="rtl">على جنب يا أسطى!</span></h3>
+          <p>Drive a microbus from Giza to the airport. Pick up passengers, drop each one at the right stop and spend the fares on upgrades. The game is in Egyptian Arabic.</p>
+          <ul class="tags"><li>JavaScript</li><li>Canvas</li><li>SVG art</li><li>5 routes</li></ul>
+          <dl class="controls">
+            <dt>Touch</dt><dd>On-screen buttons</dd>
+            <dt>Keyboard</dt><dd>← → to change lane, ↑ ↓ for gas and brake, Space for the horn, P to pause</dd>
+          </dl>
+          <a class="btn primary" href="games/cairo-microbus/">Play Cairo Microbus</a>
+          <p class="credit">Built with AI assistance. Routes and fares are fictional. Progress is saved only in your browser.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>

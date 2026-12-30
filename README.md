@@ -29,3 +29,11 @@ Open `http://127.0.0.1:8765`. Verify project cards, dialog open/close and Escape
 theme persistence, keyboard navigation, reduced motion, and the CV download.
 Project status labels describe repository evidence, not deployment certification.
 The Unreal case studies describe designs. They have no public build or repository link.
+
+## Browser games
+
+The Browser Games section links to static games served from `games/<name>/`.
+`games/cairo-microbus/` is a plain JavaScript and canvas game in Egyptian Arabic,
+with no libraries and no network requests. It was built with AI assistance.
+To add a game, put it in its own folder with a `cover.jpg` and add another
+`<article class="game">` to the section.
